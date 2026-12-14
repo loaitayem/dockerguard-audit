@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Audit a Dockerfile or Docker Compose file for security, bloat and reproducibility problems, then preview a safe auto-fix diff. Runs entirely in your browser; nothing is uploaded.">
+<title>DockerGuard - Dockerfile and Compose security, bloat and auto-fix auditor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>DockerGuard <span class="sub">playground for the Dockerfile and Docker Compose auditor</span></h1>
+  <p class="privacy" id="privacy-note">Paste or drop a file: it is audited in this tab and never leaves it. This page cannot make network requests (<code>connect-src 'none'</code>), has no analytics, fonts or CDNs, and reads a dropped file only in your browser's memory.</p>
+  <p class="egress"><button class="chip" type="button" id="btn-egress-test">Try to send data out</button> <span id="egress-result" role="status" aria-live="polite">Not tested yet.</span></p>
+</header>
+
+<main>
+  <section aria-labelledby="h-input">
+    <h2 id="h-input">1. Pick a sample, paste your own, or drop a file</h2>
+    <div class="row" id="preset-row"></div>
+    <p class="hint" id="preset-blurb"></p>
+    <div class="row">
+      <label class="label" for="kind-select">File type</label>
+      <select id="kind-select">
+        <option value="auto">Detect automatically</option>
+        <option value="dockerfile">Dockerfile</option>
+        <option value="compose">Compose file</option>
+      </select>
+      <label class="label" for="file-pick">Open a local file</label>
+      <input id="file-pick" type="file">
+      <span class="hint" id="file-name"></span>
+    </div>
+    <label class="label" for="source-input">Dockerfile or Compose text</label>
+    <textarea id="source-input" spellcheck="false" autocomplete="off" rows="20"></textarea>
+    <p class="hint">Dropping a file onto the box reads it with the browser's file reader. It is not uploaded anywhere.</p>
+    <ul class="warnings" id="input-warnings" hidden></ul>
+  </section>
+
+  <section aria-labelledby="h-summary">
+    <h2 id="h-summary">2. Audit dashboard</h2>
+    <p class="verdict" id="verdict" role="status" aria-live="polite"></p>
+    <div class="cards">
+      <div class="card"><span class="num" id="score">0</span><span class="cap">Health score (0-100)</span></div>
+      <div class="card"><span class="num" id="count-error">0</span><span class="cap">Errors</span></div>
+      <div class="card"><span class="num" id="count-warning">0</span><span class="cap">Warnings</span></div>
+      <div class="card"><span class="num" id="count-info">0</span><span class="cap">Info</span></div>
+      <div class="card"><span class="num" id="count-mb">0</span><span class="cap">MB reclaimable (modeled)</span></div>
+    </div>
+    <p class="hint" id="bloat-note"></p>
+    <div class="row">
+      <span class="label">Show:</span>
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-filter="error" aria-pressed="false">Errors</button>
+      <button class="chip" type="button" data-filter="warning" aria-pressed="false">Warnings</button>
+      <button class="chip" type="button" data-filter="info" aria-pressed="false">Info</button>
+      <label class="label" for="filter-text">Search</label>
+      <input id="filter-text" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <table class="findings" id="findings">
+      <thead><tr><th>Rule</th><th>Severity</th><th>Line</th><th>Finding and how to fix it</th></tr></thead>
+      <tbody id="findings-body"></tbody>
+    </table>
+    <p class="hint" id="findings-empty" hidden></p>
+  </section>
+
+  <section aria-labelledby="h-fix">
+    <h2 id="h-fix">3. Safe auto-fix preview (unified diff)</h2>
+    <p class="hint" id="fix-summary"></p>
+    <pre class="diff" id="fix-diff" aria-label="Unified diff preview"></pre>
+    <h3>Fixes in the diff</h3>
+    <ul class="plain" id="fix-applied"></ul>
+    <h3>Left for you</h3>
+    <ul class="plain" id="fix-skipped"></ul>
+    <div class="row">
+      <button class="primary" type="button" id="btn-sarif">Download SARIF 2.1.0</button>
+      <button class="primary" type="button" id="btn-csv">Download CSV</button>
+      <button class="primary" type="button" id="btn-md">Download Markdown</button>
+      <span id="export-status" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-pro">
+    <h2 id="h-pro">Free vs Pro</h2>
+    <table class="compare">
+      <thead><tr><th>In the VS Code extension</th><th>Free</th><th>Pro, $19 one-time</th></tr></thead>
+      <tbody>
+        <tr><td>15 audit rules (DG-001 to DG-015) as you type, multi-stage aware</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Ignore comments and syntax checks (DG-000)</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Audit every Docker file in the workspace with a 0-100 health score</td><td>No</td><td>Yes</td></tr>
+        <tr><td>Modeled image-bloat estimate in MB</td><td>No</td><td>Yes</td></tr>
+        <tr><td>Safe auto-fix diff preview (never edits your files)</td><td>No</td><td>Yes</td></tr>
+        <tr><td>SARIF 2.1.0, CSV and Markdown export</td><td>No</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+    <p>The extension works offline and never edits a file for you. This playground shows the dashboard, the diff preview and the exports on text you give it. The extension and its install steps are on <a href="https://github.com/loaitayem/dockerguard-audit" rel="noopener noreferrer">GitHub</a>. A Pro checkout link will appear in that README when the listing is ready; there is none on this page. A multi-extension DevOps bundle is only planned and is not for sale.</p>
+  </section>
+</main>
+
+<footer>
+  <p>DockerGuard is MIT licensed and was built with AI assistance, then checked with automated tests in Node and in headless Chrome. This page lists no users, installs or reviews because there is nothing to report yet. Findings are static analysis of the text you give it, and the MB figure is a model, not a measured image size: review every fix before you apply it.</p>
+</footer>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
