@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * DockerGuard Free audit core (offline, zero dependencies): DG-001..DG-015 plus DG-000 syntax.
+ * LayerLantern Free audit core (offline, zero dependencies): DG-001..DG-015 plus DG-000 syntax.
  * Dockerfile rules look at the final runtime stage where a builder stage cannot ship the problem.
  */
 

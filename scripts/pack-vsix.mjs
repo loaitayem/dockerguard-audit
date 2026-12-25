@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Zero-dependency Open Packaging Conventions (.vsix) packager for DockerGuard — Dockerfile & Compose Auditor.
+ * Zero-dependency Open Packaging Conventions (.vsix) packager for LayerLantern — Dockerfile & Compose Auditor.
  * Produces a standard VS Code Marketplace .vsix ZIP archive containing:
  *   - [Content_Types].xml (verified to cover 100% of packaged parts)
  *   - extension.vsixmanifest (with d:Source="File" and galleryBanner Branding properties)

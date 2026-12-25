@@ -1,4 +1,6 @@
-# DockerGuard — Dockerfile & Compose Auditor
+# LayerLantern — Dockerfile & Compose Auditor
+
+> LayerLantern was called DockerGuard until December 2026. The checks are the same. The version in the VS Code store still has the old name. Settings, command ids and ignore comments still use the word `dockerguard`, so you do not need to change anything. LayerLantern is our own tool. It is not made or endorsed by Docker.
 
 Lint your `Dockerfile` and `docker-compose.yml` **offline, inside VS Code**, as you type. No Haskell binary, no Docker daemon, no account, no telemetry. Free mode never touches the network.
 
@@ -21,11 +23,11 @@ Free users never contact any server. Pro sends only the license key and organiza
 
 | Command | Tier |
 | --- | --- |
-| `DockerGuard: Audit Active Dockerfile or Compose File` | Free |
-| `DockerGuard: Audit All Workspace Docker Files (Pro)` | Pro |
-| `DockerGuard: Export SARIF / CSV / Markdown Report (Pro)` | Pro |
-| `DockerGuard: Preview Safe Auto-Fix Diff (Pro)` | Pro |
-| `DockerGuard: Activate / Manage Pro License` | Free |
+| `LayerLantern: Audit Active Dockerfile or Compose File` | Free |
+| `LayerLantern: Audit All Workspace Docker Files (Pro)` | Pro |
+| `LayerLantern: Export SARIF / CSV / Markdown Report (Pro)` | Pro |
+| `LayerLantern: Preview Safe Auto-Fix Diff (Pro)` | Pro |
+| `LayerLantern: Activate / Manage Pro License` | Free |
 
 ## Rules
 
@@ -57,7 +59,7 @@ Free users never contact any server. Pro sends only the license key and organiza
 
 ## Notes and limits
 
-- DockerGuard is a static linter. It does not build images, resolve `ARG` values passed at build time (only defaults declared before the first `FROM`), or expand `include:` files in compose.
+- LayerLantern is a static linter. It does not build images, resolve `ARG` values passed at build time (only defaults declared before the first `FROM`), or expand `include:` files in compose.
 - The compose reader understands the common block-style subset of YAML; anchors and exotic syntax are not expanded. A structure it cannot read is reported as `DG-000` instead of guessed.
 - Bloat numbers are modeled estimates. The offline license cache is tamper-evident, not anti-piracy.
 - Planned: a DevOps bundle with the other DevOps auditors by the same publisher (env files, OpenAPI specs, GitHub Actions). Not available until all of them are published.

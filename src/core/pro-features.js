@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * DockerGuard Pro features (unlocked by a Polar.sh license, enforced by the extension layer):
+ * LayerLantern Pro features (unlocked by a Polar.sh license, enforced by the extension layer):
  *   - health score 0-100 and a MODELED image-bloat savings estimate (assumptions are explicit)
  *   - safe dry-run auto-fix planner (unified diff only; never writes files)
  *   - SARIF 2.1.0, Markdown and RFC 4180 formula-safe CSV exporters
@@ -285,7 +285,7 @@ function toSarif(fileResults, opts = {}) {
   return {
     $schema: 'https://json.schemastore.org/sarif-2.1.0.json',
     version: '2.1.0',
-    runs: [{ tool: { driver: { name: 'DockerGuard', version: opts.version || VERSION, rules } }, columnKind: 'utf16CodeUnits', results }],
+    runs: [{ tool: { driver: { name: 'LayerLantern', version: opts.version || VERSION, rules } }, columnKind: 'utf16CodeUnits', results }],
   };
 }
 
@@ -324,7 +324,7 @@ function toMarkdown(fileResults, opts = {}) {
   const health = scoreFiles(fileResults);
   const bloat = estimateBloat(fileResults, opts.assumptions);
   const out = [];
-  out.push('# DockerGuard report', '');
+  out.push('# LayerLantern report', '');
   out.push(`**Health score:** ${health.score}/100 (${health.grade})  `);
   out.push(`**Findings:** ${health.totals.error} error, ${health.totals.warning} warning, ${health.totals.info} info across ${health.files.length} file(s)  `);
   out.push(`**Modeled image bloat:** about ${bloat.mbPerImage} MB (estimate from stated per-rule assumptions, not measured sizes)`, '');

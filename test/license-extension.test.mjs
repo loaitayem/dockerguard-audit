@@ -177,7 +177,7 @@ test('extension: activation registers exactly the declared commands, a hover pro
   ext.activate(vs.context);
   assert.deepEqual([...vs.commands.keys()].sort(), pkg.contributes.commands.map((c) => c.command).sort());
   assert.equal(vs.hoverProviders.length, 1);
-  assert.equal(vs.status.text, '$(shield) DockerGuard');
+  assert.equal(vs.status.text, '$(shield) LayerLantern');
   for (const c of pkg.contributes.commands) assert.ok(read('README.md').includes(c.title), c.title);
 });
 
@@ -189,7 +189,7 @@ test('extension: Dockerfiles and compose files get diagnostics with codes, sourc
   ext.activate(vs.context);
   const d = vs.diagStore.get(DF);
   for (const c of ['DG-001', 'DG-002', 'DG-009', 'DG-010']) assert.ok(d.some((x) => x.code === c), c);
-  assert.ok(d.every((x) => x.source === 'DockerGuard'));
+  assert.ok(d.every((x) => x.source === 'LayerLantern'));
   assert.equal(d.find((x) => x.code === 'DG-001').severity, 0);
   assert.equal(d.find((x) => x.code === 'DG-009').range.start.line, 1);
   assert.deepEqual(vs.diagStore.get('/repo/docker-compose.yml').map((x) => x.code).sort(), ['DG-011', 'DG-014']);
@@ -239,7 +239,7 @@ test('extension: every Pro command is gated before it does anything, writes noth
   for (const id of ['dockerguard.auditWorkspace', 'dockerguard.exportReport', 'dockerguard.previewFixDiff']) {
     const before = vs.log.info.length;
     assert.equal(await vs.commands.get(id)(), null, id);
-    assert.match(vs.log.info.at(-1), /requires a DockerGuard Pro license key/);
+    assert.match(vs.log.info.at(-1), /requires a LayerLantern Pro license key/);
     assert.equal(vs.log.info.length, before + 1);
   }
   assert.equal(vs.log.opened.length, 0);
@@ -265,14 +265,14 @@ test('extension: Pro flow against a local license server (activate, workspace au
     vs.q.input.push(`  ${KEY} `);
     const st = await vs.commands.get('dockerguard.activateLicense')();
     assert.equal(st.valid, true);
-    assert.equal(vs.status.text, '$(shield) DockerGuard Pro');
+    assert.equal(vs.status.text, '$(shield) LayerLantern Pro');
     assert.equal(vs.secretStore.get('dockerguard.licenseKey'), KEY);
     assert.ok(!JSON.stringify([...vs.stateStore.values()]).includes(KEY));
     const ws = await vs.commands.get('dockerguard.auditWorkspace')();
     assert.equal(ws.health.files.length, 2);
     assert.ok(ws.bloat.mbPerImage >= 70);
     assert.match(vs.log.info.at(-1), /health \d+\/100 \(\w\) across 2 file\(s\).*Modeled image bloat ~\d+ MB \(estimate, not measured\)/);
-    for (const [label, ext2, check] of [['SARIF 2.1.0 (.sarif)', 'sarif', (t) => assert.equal(JSON.parse(t).version, '2.1.0')], ['CSV (.csv)', 'csv', (t) => assert.ok(t.startsWith('file,line,column'))], ['Markdown (.md)', 'md', (t) => assert.match(t, /^# DockerGuard report/)]]) {
+    for (const [label, ext2, check] of [['SARIF 2.1.0 (.sarif)', 'sarif', (t) => assert.equal(JSON.parse(t).version, '2.1.0')], ['CSV (.csv)', 'csv', (t) => assert.ok(t.startsWith('file,line,column'))], ['Markdown (.md)', 'md', (t) => assert.match(t, /^# LayerLantern report/)]]) {
       const out = path.join(dir, `r.${ext2}`);
       vs.q.pick.push(label);
       vs.q.save.push({ scheme: 'file', fsPath: out });
@@ -291,7 +291,7 @@ test('extension: Pro flow against a local license server (activate, workspace au
     vs.q.pick.push('Remove license from this machine');
     await vs.commands.get('dockerguard.activateLicense')();
     assert.equal(vs.secretStore.has('dockerguard.licenseKey'), false);
-    assert.equal(vs.status.text, '$(shield) DockerGuard');
+    assert.equal(vs.status.text, '$(shield) LayerLantern');
   } finally {
     await polar.close();
   }
@@ -308,7 +308,7 @@ test('extension: Free mode (activation, diagnostics, hover, audit command) makes
     await new Promise((r) => setImmediate(r));
   });
   assert.deepEqual(counts, { https: 0, http: 0, net: 0, fetch: 0 });
-  assert.match(vs.log.info.at(-1), /DockerGuard: \d+ errors?, \d+ warnings?, \d+ info/);
+  assert.match(vs.log.info.at(-1), /LayerLantern: \d+ errors?, \d+ warnings?, \d+ info/);
 });
 
 // ---------------------------------------------------------------- packaging, docs and hygiene

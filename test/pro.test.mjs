@@ -141,7 +141,7 @@ test('SARIF 2.1.0: schema, version, 16 rules, ruleIndex, levels, encoded uri and
   assert.equal(s.version, '2.1.0');
   assert.match(s.$schema, /sarif-2\.1\.0/);
   const run = s.runs[0];
-  assert.equal(run.tool.driver.name, 'DockerGuard');
+  assert.equal(run.tool.driver.name, 'LayerLantern');
   assert.equal(run.tool.driver.rules.length, 16);
   for (const r of run.results) {
     assert.equal(run.tool.driver.rules[r.ruleIndex].id, r.ruleId);
@@ -181,6 +181,6 @@ test('Markdown: escapeMd neutralizes HTML, link, image and table injection; the 
   assert.ok(!/\]\(javascript:/.test(md));
   assert.match(md, /Modeled image bloat.*not measured sizes/);
   const real = pro.toMarkdown([fr('Dockerfile', D('FROM node', 'CMD x'))]);
-  assert.match(real, /# DockerGuard report/);
+  assert.match(real, /# LayerLantern report/);
   assert.match(real, /\| 1 \| DG-002 \| warning \|/);
 });

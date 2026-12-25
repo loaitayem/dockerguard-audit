@@ -38,7 +38,7 @@ function relPath(fsPath) {
 function toDiagnostics(findings) {
   return findings.map((f) => {
     const d = new vscode.Diagnostic(new vscode.Range(f.line - 1, f.col, f.line - 1, f.endCol), `${f.message}\n${f.help}`, severityOf(f.severity));
-    d.source = 'DockerGuard';
+    d.source = 'LayerLantern';
     d.code = f.ruleId;
     return d;
   });
@@ -71,8 +71,8 @@ function activate(context) {
 
   function paintStatus() {
     const active = license.isLicenseStateActive(licenseState, clock()).active;
-    status.text = active ? '$(shield) DockerGuard Pro' : '$(shield) DockerGuard';
-    status.tooltip = active ? 'DockerGuard Pro is active' : 'DockerGuard Free - click to activate Pro';
+    status.text = active ? '$(shield) LayerLantern Pro' : '$(shield) LayerLantern';
+    status.tooltip = active ? 'LayerLantern Pro is active' : 'LayerLantern Free - click to activate Pro';
     status.show();
   }
 
@@ -98,7 +98,7 @@ function activate(context) {
 
   async function openCheckout() {
     if (license.DEFAULT_CHECKOUT_URL.includes('PLACEHOLDER')) {
-      await vscode.window.showWarningMessage('The DockerGuard Pro checkout link is not configured in this build yet.');
+      await vscode.window.showWarningMessage('The LayerLantern Pro checkout link is not configured in this build yet.');
       return;
     }
     await vscode.env.openExternal(vscode.Uri.parse(license.DEFAULT_CHECKOUT_URL));
@@ -109,7 +109,7 @@ function activate(context) {
     const access = license.checkFeatureAccess(feature, licenseState, clock());
     if (access.allowed) return true;
     const choice = await vscode.window.showInformationMessage(
-      `${access.reason} DockerGuard Pro is a one-time $19 lifetime license: health score, image-bloat estimate, safe auto-fix diffs and SARIF/CSV/Markdown export.`,
+      `${access.reason} LayerLantern Pro is a one-time $19 lifetime license: health score, image-bloat estimate, safe auto-fix diffs and SARIF/CSV/Markdown export.`,
       'Get Pro ($19)',
       'Enter License Key'
     );
@@ -154,13 +154,13 @@ function activate(context) {
   reg('dockerguard.auditActive', async () => {
     const editor = vscode.window.activeTextEditor;
     if (!editor || !detectKind(editor.document.uri.fsPath || editor.document.fileName || '', editor.document.languageId)) {
-      await vscode.window.showWarningMessage('DockerGuard: open a Dockerfile or docker-compose file first.');
+      await vscode.window.showWarningMessage('LayerLantern: open a Dockerfile or docker-compose file first.');
       return null;
     }
     const result = refreshDoc(editor.document, true);
     const fixable = result.findings.filter((f) => f.fixable).length;
     const choice = await vscode.window.showInformationMessage(
-      `DockerGuard: ${summarize(result.counts)}${fixable ? `; ${fixable} can be fixed automatically with Pro` : ''}.`,
+      `LayerLantern: ${summarize(result.counts)}${fixable ? `; ${fixable} can be fixed automatically with Pro` : ''}.`,
       ...(fixable > 0 ? ['Preview Safe Fix Diff (Pro)'] : [])
     );
     if (choice === 'Preview Safe Fix Diff (Pro)') await vscode.commands.executeCommand('dockerguard.previewFixDiff');
@@ -189,13 +189,13 @@ function activate(context) {
     if (!(await requirePro('auditWorkspace'))) return null;
     const results = await auditWorkspaceFiles();
     if (!results.length) {
-      await vscode.window.showInformationMessage('DockerGuard: no Dockerfile or compose files found in this workspace.');
+      await vscode.window.showInformationMessage('LayerLantern: no Dockerfile or compose files found in this workspace.');
       return null;
     }
     const health = pro.scoreFiles(results);
     const bloat = pro.estimateBloat(results);
     await vscode.window.showInformationMessage(
-      `DockerGuard Pro: health ${health.score}/100 (${health.grade}) across ${results.length} file(s): ${summarize(health.totals)}. Modeled image bloat ~${bloat.mbPerImage} MB (estimate, not measured).`
+      `LayerLantern Pro: health ${health.score}/100 (${health.grade}) across ${results.length} file(s): ${summarize(health.totals)}. Modeled image bloat ~${bloat.mbPerImage} MB (estimate, not measured).`
     );
     return { health, bloat };
   });
@@ -204,7 +204,7 @@ function activate(context) {
     if (!(await requirePro('exportReport'))) return null;
     const results = await auditWorkspaceFiles();
     if (!results.length) {
-      await vscode.window.showInformationMessage('DockerGuard: no Dockerfile or compose files found to export.');
+      await vscode.window.showInformationMessage('LayerLantern: no Dockerfile or compose files found to export.');
       return null;
     }
     const formats = {
@@ -222,7 +222,7 @@ function activate(context) {
     });
     if (!target) return null;
     fs.writeFileSync(target.fsPath, build(), 'utf8');
-    await vscode.window.showInformationMessage(`DockerGuard: report saved to ${target.fsPath}`);
+    await vscode.window.showInformationMessage(`LayerLantern: report saved to ${target.fsPath}`);
     return target.fsPath;
   });
 
@@ -230,29 +230,29 @@ function activate(context) {
     if (!(await requirePro('previewFixDiff'))) return null;
     const editor = vscode.window.activeTextEditor;
     if (!editor || detectKind(editor.document.uri.fsPath || editor.document.fileName || '', editor.document.languageId) !== 'dockerfile') {
-      await vscode.window.showWarningMessage('DockerGuard: open a Dockerfile first. Auto-fix diffs are available for Dockerfiles only.');
+      await vscode.window.showWarningMessage('LayerLantern: open a Dockerfile first. Auto-fix diffs are available for Dockerfiles only.');
       return null;
     }
     const plan = pro.planFixes(editor.document.getText(), { file: relPath(editor.document.uri.fsPath), ignoreRules: cfg().ignoreRules });
     if (!plan.changed) {
-      await vscode.window.showInformationMessage('DockerGuard: no safe automatic fixes are available for this file.');
+      await vscode.window.showInformationMessage('LayerLantern: no safe automatic fixes are available for this file.');
       return plan;
     }
     const doc = await vscode.workspace.openTextDocument({ content: plan.diff, language: 'diff' });
     await vscode.window.showTextDocument(doc, { preview: true });
-    await vscode.window.showInformationMessage(`DockerGuard: dry-run diff with ${plan.applied.length} fix(es). No files were changed. ${plan.notes.join(' ')}`.trim());
+    await vscode.window.showInformationMessage(`LayerLantern: dry-run diff with ${plan.applied.length} fix(es). No files were changed. ${plan.notes.join(' ')}`.trim());
     return plan;
   });
 
   reg('dockerguard.activateLicense', async () => {
     const active = license.isLicenseStateActive(licenseState, clock()).active;
     const items = active ? ['Check license status', 'Remove license from this machine'] : ['Enter license key', 'Get Pro ($19 one-time)'];
-    const pick = await vscode.window.showQuickPick(items, { placeHolder: active ? 'DockerGuard Pro is active' : 'DockerGuard Free' });
+    const pick = await vscode.window.showQuickPick(items, { placeHolder: active ? 'LayerLantern Pro is active' : 'LayerLantern Free' });
     if (!pick) return null;
     if (pick === 'Get Pro ($19 one-time)') return openCheckout();
     if (pick === 'Check license status') {
       const st = await refreshLicense();
-      await vscode.window.showInformationMessage(`DockerGuard: ${st && st.message ? st.message : 'no license stored.'}`);
+      await vscode.window.showInformationMessage(`LayerLantern: ${st && st.message ? st.message : 'no license stored.'}`);
       return st;
     }
     if (pick === 'Remove license from this machine') {
@@ -260,19 +260,19 @@ function activate(context) {
       client.clear();
       licenseState = null;
       paintStatus();
-      await vscode.window.showInformationMessage('DockerGuard: license removed from this machine.');
+      await vscode.window.showInformationMessage('LayerLantern: license removed from this machine.');
       return null;
     }
-    const key = await vscode.window.showInputBox({ prompt: 'Paste your DockerGuard Pro license key from Polar.sh', password: true, ignoreFocusOut: true });
+    const key = await vscode.window.showInputBox({ prompt: 'Paste your LayerLantern Pro license key from Polar.sh', password: true, ignoreFocusOut: true });
     if (!key) return null;
     const state = await client.validate(key);
     if (state.valid) {
       await context.secrets.store(SECRET_KEY, key.trim());
       licenseState = state;
       paintStatus();
-      await vscode.window.showInformationMessage('DockerGuard Pro is now active. Thank you!');
+      await vscode.window.showInformationMessage('LayerLantern Pro is now active. Thank you!');
     } else {
-      await vscode.window.showErrorMessage(`DockerGuard: license not activated. ${state.message}`);
+      await vscode.window.showErrorMessage(`LayerLantern: license not activated. ${state.message}`);
     }
     return state;
   });

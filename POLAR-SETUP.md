@@ -1,13 +1,13 @@
-# Polar.sh License & VS Code Marketplace Setup (DockerGuard)
+# Polar.sh License & VS Code Marketplace Setup (LayerLantern)
 
 Do these steps once, in the same publisher account and Polar.sh organization used for the other extensions. Nothing in this build uses real ids yet: two placeholders are intentionally left in `src/core/license.js` and Pro stays locked (fail-closed) until you replace them. Do not invent ids.
 
 ## Step 1 — Create the Pro product on Polar.sh
 
 1. Polar.sh Dashboard -> **Products** -> **Create Product**:
-   - Name: `DockerGuard Pro (Lifetime License)`
+   - Name: `LayerLantern Pro (Lifetime License)`
    - Pricing: one-time purchase, **$19 USD**
-   - Benefit: **License Keys** (prefix `DKRG`, no expiration, activations not required; DockerGuard validates keys with `/validate` only)
+   - Benefit: **License Keys** (prefix `DKRG`, no expiration, activations not required; LayerLantern validates keys with `/validate` only)
 2. Copy the **Organization ID** (UUID) from Polar.sh -> Settings -> General.
 3. Create a **Checkout Link** for the product and copy its HTTPS URL.
 4. Optional bundle: create a separate **$49 DevOps Bundle** product only after all four extensions are published. Each extension validates its own key against its own product.
@@ -43,11 +43,11 @@ node scripts/hygiene.mjs
 
 ## Post-publish checklist
 
-1. Install from Marketplace search (`DockerGuard`). Open a Dockerfile: squiggles appear with no key.
+1. Install from Marketplace search (`DockerGuard` until the store listing has the new name). Open a Dockerfile: squiggles appear with no key.
 2. Hover a flagged line: rule and help text appear.
-3. Buy or generate one test key, run `DockerGuard: Activate / Manage Pro License`, confirm the status bar shows `DockerGuard Pro`, then run `DockerGuard: Audit All Workspace Docker Files (Pro)`.
+3. Buy or generate one test key, run `LayerLantern: Activate / Manage Pro License`, confirm the status bar shows `LayerLantern Pro`, then run `LayerLantern: Audit All Workspace Docker Files (Pro)`.
 4. Revoke the test key in Polar.sh so test usage is not counted as revenue.
 
 ## Renewal / offline behavior (for support)
 
-The key lives in VS Code SecretStorage. At startup (and when a Pro command is used) with a cache older than 24 hours, or within 7 days of an expiry date, DockerGuard revalidates online. A signed local cache allows 30 days offline. An HTTP 404/403/401/400 answer (JSON or not), a 422 with a JSON body, or a revoked/refunded/expired key removes Pro and clears the cache. Network errors, HTTP 5xx/429 and non-JSON 200 replies (for example a captive portal) never unlock Pro by themselves: they only fall back to the signed cache.
+The key lives in VS Code SecretStorage. At startup (and when a Pro command is used) with a cache older than 24 hours, or within 7 days of an expiry date, LayerLantern revalidates online. A signed local cache allows 30 days offline. An HTTP 404/403/401/400 answer (JSON or not), a 422 with a JSON body, or a revoked/refunded/expired key removes Pro and clears the cache. Network errors, HTTP 5xx/429 and non-JSON 200 replies (for example a captive portal) never unlock Pro by themselves: they only fall back to the signed cache.

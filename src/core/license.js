@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * DockerGuard Polar.sh license client (fail-closed).
+ * LayerLantern Polar.sh license client (fail-closed).
  *
  * One endpoint: POST https://api.polar.sh/v1/customer-portal/license-keys/validate
  * Request body: { key, organization_id } and nothing else.
@@ -106,7 +106,7 @@ function postJson(urlString, body, timeoutMs = 10000) {
           'Content-Type': 'application/json',
           Accept: 'application/json',
           'Content-Length': Buffer.byteLength(payload),
-          'User-Agent': 'DockerGuard-VSCode/1.0.0',
+          'User-Agent': 'LayerLantern-VSCode/1.0.0',
         },
         timeout: timeoutMs,
       },
@@ -141,10 +141,10 @@ function postJson(urlString, body, timeoutMs = 10000) {
 /** Is this state usable right now? Re-checks expiry, clock skew and grace on every call. */
 function isLicenseStateActive(state, now = Date.now()) {
   if (!state || state.valid !== true || state.tier !== 'pro' || (state.status !== 'granted' && state.status !== 'offline_grace')) {
-    return { active: false, reason: 'This feature requires a DockerGuard Pro license key.' };
+    return { active: false, reason: 'This feature requires a LayerLantern Pro license key.' };
   }
   if (state.expiresAt !== null && state.expiresAt !== undefined && (!Number.isFinite(state.expiresAt) || now >= state.expiresAt)) {
-    return { active: false, reason: 'Your DockerGuard Pro license has expired.' };
+    return { active: false, reason: 'Your LayerLantern Pro license has expired.' };
   }
   if (typeof state.validatedAt !== 'number' || now < state.validatedAt - MAX_BACKWARDS_SKEW_MS) {
     return { active: false, reason: 'System clock skew detected. Please revalidate your license.' };
@@ -156,7 +156,7 @@ function isLicenseStateActive(state, now = Date.now()) {
 }
 
 function checkFeatureAccess(feature, state, now = Date.now()) {
-  if (FREE_FEATURES.includes(feature)) return { allowed: true, tier: 'free', reason: 'Included in DockerGuard Free.' };
+  if (FREE_FEATURES.includes(feature)) return { allowed: true, tier: 'free', reason: 'Included in LayerLantern Free.' };
   if (!PRO_FEATURES.includes(feature)) return { allowed: false, tier: 'free', reason: `Unknown feature "${feature}".` };
   const a = isLicenseStateActive(state, now);
   return a.active ? { allowed: true, tier: 'pro', reason: 'Unlocked by an active Polar.sh Pro license.' } : { allowed: false, tier: 'free', reason: a.reason };
@@ -270,7 +270,7 @@ class PolarLicenseClient {
     }
     return {
       valid: true, tier: 'pro', status: 'granted', offline: false, licenseId: rec.licenseId, redactedKey: rec.redactedKey,
-      validatedAt: rec.validatedAt, graceUntil: rec.graceUntil, expiresAt: rec.expiresAt, message: 'DockerGuard Pro license is active.',
+      validatedAt: rec.validatedAt, graceUntil: rec.graceUntil, expiresAt: rec.expiresAt, message: 'LayerLantern Pro license is active.',
     };
   }
 
