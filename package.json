@@ -4,7 +4,7 @@
   "description": "Offline Dockerfile and docker-compose linter: 15 rules for root users, unpinned images, baked-in secrets, pipe-to-shell, cache-busting COPY, image bloat and risky compose settings. Zero telemetry. Pro adds health score, modeled bloat estimate, safe fix diffs and SARIF/CSV/Markdown export.",
   "version": "1.0.0",
   "publisher": "your-publisher-id",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "MIT",
   "icon": "icon.png",
   "galleryBanner": {
     "color": "#0B1B33",
