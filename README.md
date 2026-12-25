@@ -64,7 +64,7 @@ Free users never contact any server. Pro sends only the license key and organiza
 - Bloat numbers are modeled estimates. The offline license cache is tamper-evident, not anti-piracy.
 - Planned: a DevOps bundle with the other DevOps auditors by the same publisher (env files, OpenAPI specs, GitHub Actions). Not available until all of them are published.
 
-MIT licensed.
+Free to use, not to resell: see `LICENSE`.
 
 ## Scan a whole repository
 
