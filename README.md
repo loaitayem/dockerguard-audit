@@ -34,3 +34,7 @@ node scripts/bundle-engine.mjs --check   # needs the extension core next to this
 ```
 
 To publish on GitHub Pages, copy `index.html`, `css/` and `js/` to the root of the `gh-pages` branch. Every asset path is relative (`./`), so it works at `/` and at `/dockerguard-audit/`.
+
+## License
+
+Free to use, not to resell. See [LICENSE](LICENSE).
