@@ -1,6 +1,8 @@
-# DockerGuard playground
+# LayerLantern playground
 
-Browser demo for [DockerGuard](https://github.com/loaitayem/dockerguard-audit), the VS Code extension that audits `Dockerfile` and `docker-compose.yml` files for security, image-bloat and reproducibility problems. Intended GitHub Pages address: `https://loaitayem.github.io/dockerguard-audit/` (not deployed yet).
+> LayerLantern was called DockerGuard until December 2026. The checks are the same. The version in the VS Code store still has the old name. Settings, command ids and ignore comments still use the word `dockerguard`, so you do not need to change anything. LayerLantern is our own tool. It is not made or endorsed by Docker.
+
+Browser demo for [LayerLantern](https://github.com/loaitayem/dockerguard-audit), the VS Code extension that audits `Dockerfile` and `docker-compose.yml` files for security, image-bloat and reproducibility problems. Intended GitHub Pages address: `https://loaitayem.github.io/dockerguard-audit/` (not deployed yet).
 
 Paste a file, pick a sample, or open a local file: the audit runs in the tab. The page's Content-Security-Policy (`connect-src 'none'`) means it cannot make any network request, so there is nothing to upload and no analytics, fonts or CDNs. The "Try to send data out" button shows the browser refusing a request. A dropped or opened file is read with the browser's file reader and kept in memory only.
 
