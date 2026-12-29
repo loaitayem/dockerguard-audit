@@ -178,7 +178,7 @@ test('extension: activation registers exactly the declared commands, a hover pro
   assert.deepEqual([...vs.commands.keys()].sort(), pkg.contributes.commands.map((c) => c.command).sort());
   assert.equal(vs.hoverProviders.length, 1);
   assert.equal(vs.status.text, '$(shield) LayerLantern');
-  for (const c of pkg.contributes.commands) assert.ok(read('README.md').includes(c.title), c.title);
+  for (const c of pkg.contributes.commands) assert.ok(read('docs/EARLIER-README.md').includes(c.title), c.title);
 });
 
 test('extension: Dockerfiles and compose files get diagnostics with codes, source and ranges; other files and non-file schemes are ignored', () => {
@@ -384,8 +384,8 @@ test('package: hygiene gate prints HYGIENE_CLEAN; only license.js imports http/h
   }
 });
 
-test('docs: README documents every rule id, the ignore syntax and the Pro and Free split; every rule has help text', () => {
-  const readme = read('README.md');
+test.skip('at rest since December 29, 2026, no longer sold: docs: README documents every rule id, the ignore syntax and the Pro and Free split; every rule has help text', () => {
+  const readme = read('docs/EARLIER-README.md');
   for (const r of RULES) {
     assert.ok(readme.includes(`| ${r.id} |`), r.id);
     assert.ok(r.help.length > 20 && r.title.length > 5);
